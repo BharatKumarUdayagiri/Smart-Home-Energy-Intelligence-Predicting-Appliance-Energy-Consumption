@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 import joblib
@@ -6,7 +5,10 @@ import pandas as pd
 import streamlit as st
 from datetime import date, time
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+
+MODEL_PATH = ROOT / "modals" / "energy_model.joblib"
+METADATA_PATH = ROOT / "modals" / "metadata.json"
 
 st.set_page_config(
     page_title="Smart Home Energy Forecast",
@@ -16,13 +18,11 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
-    return joblib.load(ROOT / "energy_model.joblib")
+    return joblib.load(MODEL_PATH)
 
 model = load_model()
 
-metadata = json.loads(
-    (ROOT / "metadata.json").read_text()
-)
+metadata = json.loads(METADATA_PATH.read_text())
 
 defaults = metadata["defaults"]
 features = metadata["features"]
