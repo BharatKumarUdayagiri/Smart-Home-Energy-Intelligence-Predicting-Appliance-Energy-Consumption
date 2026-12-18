@@ -1,0 +1,28 @@
+{
+  "features": [
+    "current_wh",
+    "lag_10_wh",
+    "lag_20_wh",
+    "recent_mean_wh",
+    "kitchen_temp",
+    "kitchen_humidity",
+    "living_temp",
+    "living_humidity",
+    "hour",
+    "weekday"
+  ],
+  "sklearn_version": "1.6.1",
+  "recommended": "Persistence",
+  "defaults": {
+    "current_wh": 60.0,
+    "lag_10_wh": 60.0,
+    "lag_20_wh": 60.0,
+    "recent_mean_wh": 60.0,
+    "kitchen_temp": 21.2,
+    "kitchen_humidity": 40.09,
+    "living_temp": 19.5,
+    "living_humidity": 40.9666666666667,
+    "hour": 11.833333333333334,
+    "weekday": 3.0
+  }
+}
